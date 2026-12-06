@@ -72,6 +72,51 @@ test.describe('responsive treatment', () => {
     expect(toggle!.height).toBeGreaterThanOrEqual(44);
   });
 
+  // A linked label keeps a padded tap area on phones, and that padding reaches
+  // down over the description. The underline has to stay with the label text
+  // rather than follow the padded box, or it strikes through the line below.
+  // And the padding only counts where a tap reaches the link, so the height
+  // is hit-tested: the box alone is 44px even with the description on top.
+  test('underlines linked labels without crossing their descriptions on mobile', async ({
+    page,
+  }) => {
+    await page.setViewportSize(MOBILE);
+    await page.goto('/about/');
+
+    const rows = await page.locator('dt a').evaluateAll((links) =>
+      links.map((link) => {
+        const underlined = [link, ...link.querySelectorAll('*')].find(
+          (el) => getComputedStyle(el).borderBottomWidth !== '0px',
+        );
+        const description = link.closest('dt')!.nextElementSibling!;
+        const box = link.getBoundingClientRect();
+        let tappable = 0;
+        for (let y = Math.ceil(box.top); y < box.bottom; y++) {
+          const hit = document.elementFromPoint(box.left + box.width / 2, y);
+          if (hit?.closest('a') === link) tappable++;
+        }
+        return {
+          label: link.textContent!.trim(),
+          underline: underlined?.getBoundingClientRect().bottom ?? null,
+          descriptionTop: description.getBoundingClientRect().top,
+          tapHeight: tappable,
+        };
+      }),
+    );
+
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(row.underline, `${row.label} has no underline`).not.toBeNull();
+      expect(
+        row.underline!,
+        `${row.label}: underline runs through the description`,
+      ).toBeLessThanOrEqual(row.descriptionTop);
+      expect(row.tapHeight, `${row.label} is under the tap-target minimum`).toBeGreaterThanOrEqual(
+        44,
+      );
+    }
+  });
+
   test('drops the boxes for inline links on desktop', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto('/');

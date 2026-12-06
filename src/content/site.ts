@@ -123,10 +123,10 @@ export const site: SiteContent = {
   ],
 
   stack: [
-    { label: 'Languages', value: 'TypeScript' },
-    { label: 'Technologies', value: 'Node.js, React' },
-    { label: 'Databases', value: 'MongoDB, PostgreSQL' },
-    { label: 'DevOps & infra', value: 'AWS, Docker' },
+    { label: 'Languages & frameworks', value: 'TypeScript, Node.js, React, REST APIs' },
+    { label: 'Database', value: 'MongoDB, PostgreSQL, Supabase' },
+    { label: 'Cloud & infra', value: 'AWS, Docker, Kubernetes, GitLab CI, SQS' },
+    { label: 'AI & agents', value: 'Claude Code, OpenCode, Codex, MCP' },
   ],
 
   interests: [
@@ -136,6 +136,14 @@ export const site: SiteContent = {
   ],
 
   openSource: [
+    {
+      label: 'OCaml',
+      value: 'Compilers, runtime system and base libraries of the OCaml language',
+      link: {
+        href: 'https://github.com/ocaml/ocaml/pulls?q=is%3Apr+author%3Asrikoushik',
+        event: 'about-outbound-ocaml',
+      },
+    },
     {
       label: 'CoRE Stack',
       value: 'Digital public infrastructure for climate adaptation in rural communities',
