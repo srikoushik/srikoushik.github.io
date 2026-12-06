@@ -38,17 +38,21 @@ const { title, rows } = Astro.props;
           <dt class="text-faint">
             {row.link ? (
               // The padding and matching negative margin grow the tap area on
-              // phones without moving the row; the border echoes the inline
-              // style OutboundLink takes from `sm` up.
+              // phones without moving the row. The border echoes the inline
+              // style OutboundLink takes from `sm` up, and sits on an inner
+              // span so it hugs the text: on the link itself it would be
+              // drawn at the foot of the padding, through the description.
               <a
                 href={row.link.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-umami-event={row.link.event}
-                class="text-muted-foreground hover:text-foreground border-border -my-[12px] inline-block border-b py-[12px] transition-colors sm:my-0 sm:py-0"
+                class="text-muted-foreground hover:text-foreground -my-[12px] inline-block py-[12px] transition-colors sm:my-0 sm:py-0"
               >
-                {row.label}
-                <span aria-hidden="true" class="ml-[0.3em]">↗</span>
+                <span class="border-border inline-block border-b">
+                  {row.label}
+                  <span aria-hidden="true" class="ml-[0.3em]">↗</span>
+                </span>
               </a>
             ) : (
               row.label
