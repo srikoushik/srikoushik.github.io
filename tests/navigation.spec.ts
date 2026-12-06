@@ -75,6 +75,8 @@ test.describe('responsive treatment', () => {
   // A linked label keeps a padded tap area on phones, and that padding reaches
   // down over the description. The underline has to stay with the label text
   // rather than follow the padded box, or it strikes through the line below.
+  // And the padding only counts where a tap reaches the link, so the height
+  // is hit-tested: the box alone is 44px even with the description on top.
   test('underlines linked labels without crossing their descriptions on mobile', async ({
     page,
   }) => {
@@ -87,11 +89,17 @@ test.describe('responsive treatment', () => {
           (el) => getComputedStyle(el).borderBottomWidth !== '0px',
         );
         const description = link.closest('dt')!.nextElementSibling!;
+        const box = link.getBoundingClientRect();
+        let tappable = 0;
+        for (let y = Math.ceil(box.top); y < box.bottom; y++) {
+          const hit = document.elementFromPoint(box.left + box.width / 2, y);
+          if (hit?.closest('a') === link) tappable++;
+        }
         return {
           label: link.textContent!.trim(),
           underline: underlined?.getBoundingClientRect().bottom ?? null,
           descriptionTop: description.getBoundingClientRect().top,
-          tapHeight: link.getBoundingClientRect().height,
+          tapHeight: tappable,
         };
       }),
     );

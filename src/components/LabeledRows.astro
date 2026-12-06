@@ -42,12 +42,14 @@ const { title, rows } = Astro.props;
               // style OutboundLink takes from `sm` up, and sits on an inner
               // span so it hugs the text: on the link itself it would be
               // drawn at the foot of the padding, through the description.
+              // `relative` lifts the link above that description, which
+              // otherwise takes the taps on the bottom 9px of the padding.
               <a
                 href={row.link.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-umami-event={row.link.event}
-                class="text-muted-foreground hover:text-foreground -my-[12px] inline-block py-[12px] transition-colors sm:my-0 sm:py-0"
+                class="text-muted-foreground hover:text-foreground relative -my-[12px] inline-block py-[12px] transition-colors sm:my-0 sm:py-0"
               >
                 <span class="border-border inline-block border-b">
                   {row.label}
