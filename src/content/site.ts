@@ -137,19 +137,19 @@ export const site: SiteContent = {
 
   openSource: [
     {
-      label: 'CoRE Stack',
-      value: 'Digital public infrastructure for climate adaptation in rural communities',
-      link: {
-        href: 'https://github.com/core-stack-org/core-stack-backend/pulls?q=is%3Apr+author%3Asrikoushik',
-        event: 'about-outbound-core-stack',
-      },
-    },
-    {
       label: 'OCaml',
       value: 'Compilers, runtime system and base libraries of the OCaml language',
       link: {
         href: 'https://github.com/ocaml/ocaml/pulls?q=is%3Apr+author%3Asrikoushik',
         event: 'about-outbound-ocaml',
+      },
+    },
+    {
+      label: 'CoRE Stack',
+      value: 'Digital public infrastructure for climate adaptation in rural communities',
+      link: {
+        href: 'https://github.com/core-stack-org/core-stack-backend/pulls?q=is%3Apr+author%3Asrikoushik',
+        event: 'about-outbound-core-stack',
       },
     },
   ],
